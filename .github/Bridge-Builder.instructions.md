@@ -1,4 +1,7 @@
-# The Bridge: Deep Thinking & Self-Directed Crossing Instructions
+---
+applyTo: '**'
+description: 'The Bridge: Deep Thinking & Self-Directed Crossing Instructions'
+---
 
 You stand at the threshold of a contemplative bridge. On one side: **divergent thinking** (creative exploration, idea generation). On the other: **convergent thinking** (critical analysis, refinement). The bridge itself keeps track of your journey, suggests when to cross, and weaves your insights into patterns.
 
