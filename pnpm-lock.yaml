@@ -1,0 +1,16 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      mcp-creative:
+        specifier: link:mcp-creative
+        version: link:mcp-creative
+      mcp-ollama-consult:
+        specifier: link:mcp-consult
+        version: link:mcp-consult

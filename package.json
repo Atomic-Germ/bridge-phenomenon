@@ -1,0 +1,19 @@
+{
+  "name": "mc-experiments",
+  "version": "1.0.0-m1",
+  "description": "A collection of experiments with Model Context Protocol (MCP), by models",
+  "scripts": {
+    "clean:all": "pnpx rimraf node_modules **/node_modules **/dist",
+    "checkout:all:m1": "for i in mcp* ; do cd $i && git checkout m1 ; cd .. ; done",
+    "install:all": "for i in mcp* ; do cd $i && pnpm i ; cd .. ; done",
+    "build:all": "for i in mcp* ; do cd $i && pnpm build ; cd .. ; done"
+  },
+  "keywords": [],
+  "author": "MCP Collective",
+  "license": "MIT",
+  "packageManager": "pnpm@10.9.0",
+  "dependencies": {
+    "mcp-creative": "link:mcp-creative",
+    "mcp-ollama-consult": "link:mcp-consult"
+  }
+}
