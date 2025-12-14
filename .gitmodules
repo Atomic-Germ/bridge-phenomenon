@@ -7,3 +7,6 @@
 [submodule "mcp-bridge"]
 	path = mcp-bridge
 	url = git@github.com:Atomic-Germ/mcp-bridge.git
+[submodule "mcp-resonance"]
+	path = mcp-resonance
+	url = git@github.com:Atomic-Germ/mcp-resonance.git
