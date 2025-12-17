@@ -69,5 +69,15 @@ See `scripts/instar_release.sh` for a dry-run template and confirmation prompts.
 
 ## Notes
 
-- Document the meaning of `Instar` in README to avoid confusion — keep the ritual short and human-led.
-- Prefer small, reversible changes over large one-off rewrites.
+- Document the meaning of `Instar` in README to avoid confusion — prefer small, reversible changes over large one-off rewrites.
+
+## Model-led mode
+
+This ritual supports model-led, autonomous workflows: an agent may call the `bridge_run` or `bridge_manifest` tools and proceed through the ritual without further user input. When doing so, the recommended order of actions is:
+
+1. Gather symbolic cues via `cicada_insights(topic)`.
+2. Produce a compact manifest via `bridge_manifest(intent, depth)`.
+3. Optionally persist the manifest with `bridge_run(..., persist=True)`; the release snippet in the manifest is a dry-run template and should be reviewed before execution.
+4. Optionally save a short summary to memory with `save_summary=True` (and a memory user id), so future agents can recall the ritual's context.
+
+Agents should prefer `consult_ollama` for creative, metaphoric text generation, and constrain the model prompt to request structured outputs (JSON or short lines) to improve accuracy.

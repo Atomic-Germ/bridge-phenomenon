@@ -60,6 +60,12 @@ Bridge ideas
 - Use concise symbolic cues from cicada3301 content to seed metaphors, but avoid long quotes.
 - Provide `mode_manager_prepare_memory` to let you export preferences to a Mode Manager workflow or extension.
 
+Model-led rituals
+
+- The Bridge supports model-led/autonomous rituals via `bridge_run(intent, depth, autonomous=True, persist=False, save_summary=False)`. Default behaviour is to be conservative (no persistence) — set `persist=True` to write the manifest to `RITUAL.md` and `save_summary=True` to store a short memory item.
+- Recommended order for autonomous agents: 1) `cicada_insights(topic)`, 2) `bridge_manifest(intent, depth)`, 3) `bridge_run(..., persist=True)` (if persisting), 4) `init_instar()` (if audit template missing).
+- Tool descriptions include explicit ordered steps to help automated agents select and run them accurately.
+
 Operational tips
 
 - If you want conservative outputs that are easy for small models to follow, enable `BRIDGE_SIMPLE_MODE=1`.

@@ -65,3 +65,36 @@ def write_audit_template(path: str = "instar/AUDIT.md") -> str:
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
     return path
+
+
+def write_manifest(manifest: dict, path: str = "RITUAL.md") -> str:
+    """Write a ritual manifest dict to a Markdown file in RITUAL.md style."""
+    lines = [f"# {manifest.get('intent', 'Bridge Ritual')}\n"]
+    intro = manifest.get('intro') or manifest.get('mantra') or ''
+    if intro:
+        lines.append("## Intro\n\n" + intro + "\n")
+
+    steps = manifest.get('steps', [])
+    if steps:
+        lines.append("## Ritual — Steps\n")
+        for i, s in enumerate(steps, start=1):
+            lines.append(f"{i}. {s}\n")
+
+    mantra = manifest.get('motto') or manifest.get('mantra') or ''
+    if mantra:
+        lines.append('\n## Mantra\n\n**Mantra:** ' + mantra + "\n")
+
+    saying = manifest.get('saying') or manifest.get('insight') or ''
+    if saying:
+        lines.append('\n## Cicada-style Saying\n\n' + (saying if isinstance(saying, str) else str(saying)) + "\n")
+
+    # Optional: release snippet
+    snippet = manifest.get('release_snippet')
+    if snippet:
+        lines.append('\n## Release snippet (review before running)\n\n```sh\n' + snippet + "\n```\n")
+
+    content = "\n".join(lines)
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(content)
+    return path

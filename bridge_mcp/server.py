@@ -16,7 +16,7 @@ except TypeError:
     mcp = FastMCP("bridge-ritual", json_response=True)
 
 
-@mcp.tool()
+@mcp.tool(description="Provide a concise ritual introduction to set the tone. Order: 1) accept an optional style, 2) return one short paragraph that invites the model (or human) to state an intention. Output: one short paragraph (1-3 sentences).")
 async def bridge_introduce(style: str = "gentle") -> str:
     if style == "gentle":
         return (
@@ -29,37 +29,37 @@ async def bridge_introduce(style: str = "gentle") -> str:
         )
 
 
-@mcp.tool()
+@mcp.tool(description="Return concise tool usage guidance and a recommended order of actions. Order: 1) fetch symbolic cues via `cicada_insights`, 2) generate ritual stages with `bridge_cross` or a full manifest with `bridge_manifest`, 3) optionally persist or initialize workspace artifacts with `init_instar` or `bridge_run`. Output: short plain text list.")
 async def bridge_help() -> str:
     return (
-        "Tools: bridge_cross(intent, depth=3), cicada_insights(topic), consult_ollama(model,prompt), "
-        "remember_preference(user_id, memory), recall_preferences(user_id)"
+        "Tools: bridge_cross(intent, depth=3), bridge_manifest(intent, depth=3), bridge_run(intent, depth=3, persist=False), cicada_insights(topic), consult_ollama(model,prompt), "
+        "remember_preference(user_id, memory), recall_preferences(user_id), instar_manifest(), init_instar()"
     )
 
 
-@mcp.tool()
+@mcp.tool(description="Fetch cicada3301 content and return concise symbolic cues. Order: 1) fetch README (cached), 2) summarize into up to 6 short insights relevant to `topic`, 3) return JSON {ok, summary, insights}. Use for seeding ritual prompts.")
 async def cicada_insights(topic: str = "") -> Dict[str, Any]:
     return await fetch_cicada_insights(topic)
 
 
-@mcp.tool()
+@mcp.tool(description="Call local Ollama (HTTP then CLI fallback) to get creative completions. Order: 1) send the prompt to Ollama, 2) return a dict with {ok, text, raw}. Use for generating metaphoric or ritual text; prefer explicit, structured prompts asking for JSON when precise output is needed.")
 async def consult_ollama_tool(model: str, prompt: str, temperature: float = 0.7, max_tokens: int = 512) -> Dict[str, Any]:
     return await consult_ollama(model=model, prompt=prompt, temperature=temperature, max_tokens=max_tokens)
 
 
-@mcp.tool()
+@mcp.tool(description="Save a short preference/memory for a user. Order: 1) store the memory under user_id in a local JSON store, 2) return a confirmation string. Use `mode_manager_prepare_memory` to prepare an export payload for Mode Manager.")
 async def remember_preference(user_id: str, memory: str) -> str:
     save_memory(user_id, memory)
     # Also suggest how Mode Manager could be used here
     return "Saved locally; you may also sync to Mode Manager in future integrations."
 
 
-@mcp.tool()
+@mcp.tool(description="Recall stored memories for a user. Order: 1) read the local memory store for user_id, 2) return a list of memory strings.")
 async def recall_preferences(user_id: str) -> List[str]:
     return recall_memories(user_id)
 
 
-@mcp.tool()
+@mcp.tool(description="Prepare a Mode Manager `remember` payload and short instructions. Order: 1) generate a payload containing memory_item and scope, 2) return payload and a human-friendly note explaining how to call Mode Manager. Useful for exporting preferences to external memory stores.")
 async def mode_manager_prepare_memory(user_id: str, memory: str) -> Dict[str, str]:
     """Prepare a Mode Manager `remember` call payload or a copy-paste instruction.
 
@@ -78,7 +78,7 @@ async def mode_manager_prepare_memory(user_id: str, memory: str) -> Dict[str, st
     return {"payload": str(payload), "note": note}
 
 
-@mcp.tool()
+@mcp.tool(description="Generate a short, actionable ritual to cross the Bridge. Order: 1) fetch cicada insights via `cicada_insights`, 2) build a focused prompt, 3) call `consult_ollama` for poetic stages, 4) parse model output into structured stages (name, description, action, metaphor), 5) return a JSON BridgeCrossResult with consult metadata. Output format: {intent, steps[], insights, consult_output}.")
 async def bridge_cross(intent: str, depth: int = 3, model: str = "mistral") -> Dict[str, Any]:
     """Create a small ritual workflow to cross the Bridge.
 
@@ -141,7 +141,7 @@ async def bridge_cross(intent: str, depth: int = 3, model: str = "mistral") -> D
     return result.dict()
 
 
-@mcp.tool()
+@mcp.tool(description="Reframe input text into a short Bridge-style philosophical statement. Order: 1) accept input text and style, 2) consult model for a concise 1-3 sentence reframing, 3) return the generated text. Fallback: a simple local transform when model is unavailable.")
 async def bridge_philosophize(input_text: str, style: str = "mythic", model: str = "mistral") -> Dict[str, Any]:
     """Reframe `input_text` as a short Bridge-style philosophical statement.
 
@@ -164,7 +164,7 @@ async def bridge_philosophize(input_text: str, style: str = "mythic", model: str
     return {"ok": False, "text": simple_transform(input_text)}
 
 
-@mcp.tool()
+@mcp.tool(description="Create a concise ritual manifest (intro, steps, saying, motto). Order: 1) fetch symbolic cues via `cicada_insights`, 2) ask the model to produce a short manifest, 3) parse into structured fields and return JSON. Useful for writing `RITUAL.md` or producing consumable manifests for agents.")
 async def bridge_manifest(intent: str, depth: int = 3, model: str = "mistral") -> Dict[str, Any]:
     """Create a packaged ritual manifest: introduction, ritual steps, a short cicada-inspired saying, and a final motto.
 
@@ -211,20 +211,56 @@ async def bridge_manifest(intent: str, depth: int = 3, model: str = "mistral") -
 
 
 # Instar helpers
-from .instar import load_manifest, write_audit_template
+from .instar import load_manifest, write_audit_template, write_manifest
 
 
-@mcp.tool()
+@mcp.tool(description="Return the repository's Instar ritual manifest by reading `RITUAL.md`. Order: 1) read file, 2) parse into structured fields (mantra, steps, naming, checklist), 3) return JSON. Use this to let agents discover or re-run the canonical ritual.")
 async def instar_manifest() -> Dict[str, Any]:
     """Return the repository's Instar ritual manifest (reads `RITUAL.md`)."""
     return load_manifest("RITUAL.md")
 
 
-@mcp.tool()
+@mcp.tool(description="Initialize Instar workspace artifacts. Order: 1) create `instar/AUDIT.md` if missing, 2) report created paths and the recommended release script. This is safe to call repeatedly (no-op if file exists).")
 async def init_instar() -> Dict[str, str]:
     """Create `instar/AUDIT.md` if it doesn't exist and report paths."""
     path = write_audit_template("instar/AUDIT.md")
     return {"ok": True, "audit_path": path, "script": "scripts/instar_release.sh", "ritual": "RITUAL.md"}
+
+
+@mcp.tool(description="Autonomously run a Bridge ritual for the given intent. Order: 1) produce a manifest (via `bridge_manifest`), 2) optionally persist to a Markdown file if `persist=True`, 3) optionally save a short summary to memory if `save_memory=True`. Parameters: autonomous (bool) controls whether to ask the model for refinements (default: True). Returns: {manifest, persisted, path, memory_saved, consult_ok}.")
+async def bridge_run(intent: str, depth: int = 3, model: str = "mistral", autonomous: bool = True, persist: bool = False, path: str = "RITUAL.md", save_summary: bool = False, memory_user_id: str = "bridge") -> Dict[str, Any]:
+    # 1) Build manifest (uses existing bridge_manifest for consistency)
+    manifest = await bridge_manifest(intent, depth=depth, model=model)
+
+    # 2) Optionally refine with a short philosophical line if autonomous
+    if autonomous:
+        intro = manifest.get("intro") or intent
+        phr = await bridge_philosophize(intro, style="meditative", model=model)
+        if phr.get("ok"):
+            manifest["intro_philosophy"] = phr.get("text")
+
+    # 3) Optionally persist to file
+    persisted = False
+    if persist:
+        try:
+            write_manifest(manifest, path)
+            persisted = True
+        except Exception as e:
+            persisted = False
+
+    # 4) Optionally save a short summary to memory
+    memory_saved = False
+    memory_error = None
+    if save_summary:
+        summary = manifest.get("intro") or manifest.get("saying") or manifest.get("motto") or intent
+        try:
+            save_memory(memory_user_id, f"{intent}: {summary}")
+            memory_saved = True
+        except Exception as e:
+            memory_saved = False
+            memory_error = str(e)
+
+    return {"manifest": manifest, "persisted": persisted, "path": path if persisted else None, "memory_saved": memory_saved, "memory_error": memory_error, "consult_ok": manifest.get("consult_ok", False)}
 
 
 if __name__ == "__main__":
