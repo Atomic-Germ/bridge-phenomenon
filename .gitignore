@@ -1,0 +1,16 @@
+# Virtual env
+.venv/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# Project caches and local storage
+.bridge_cache/
+.bridge_memories.json
+
+# Editor and IDE
+.vscode/
+.idea/
+__pycache__
