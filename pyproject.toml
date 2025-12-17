@@ -1,0 +1,24 @@
+[project]
+name = "bridge-mcp"
+version = "0.1.0"
+description = "An MCP server that frames workflows as a metaphorical Bridge ritual and consults Ollama and cicada3301 insights."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [ { name = "Automated Copilot", email = "noreply@example.com" } ]
+
+dependencies = [
+  "httpx>=0.23.0",
+  "pydantic>=1.10",
+]
+
+[project.optional-dependencies]
+testing = ["pytest>=7.0"]
+mcp = ["mcp[cli]>=1.24.0"]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+exclude = ["cicada3301", "cicada3301.*"]
