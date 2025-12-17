@@ -210,6 +210,23 @@ async def bridge_manifest(intent: str, depth: int = 3, model: str = "mistral") -
     }
 
 
+# Instar helpers
+from .instar import load_manifest, write_audit_template
+
+
+@mcp.tool()
+async def instar_manifest() -> Dict[str, Any]:
+    """Return the repository's Instar ritual manifest (reads `RITUAL.md`)."""
+    return load_manifest("RITUAL.md")
+
+
+@mcp.tool()
+async def init_instar() -> Dict[str, str]:
+    """Create `instar/AUDIT.md` if it doesn't exist and report paths."""
+    path = write_audit_template("instar/AUDIT.md")
+    return {"ok": True, "audit_path": path, "script": "scripts/instar_release.sh", "ritual": "RITUAL.md"}
+
+
 if __name__ == "__main__":
     import sys
 
